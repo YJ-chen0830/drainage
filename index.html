@@ -325,6 +325,16 @@ function calcPump(){
   document.getElementById('pm-proc').style.display='';
   if(window.innerWidth<768){var b=document.getElementById('mobTab-pm-r');if(b)switchMobTab('pm-r',b);}
 }
+
+function jrhTryInbound(){
+  if(!(window.JRH && JRH.showInboundBanner))return;
+  JRH.showInboundBanner('ro','逕流廢水削減計畫',function(data){
+    document.getElementById('sw-A').value=data.A_ha;
+    document.getElementById('sw-C').value=data.C;
+  });
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',jrhTryInbound);
+else jrhTryInbound();
 </script>
 <script>
 window.jrhDocMeta={
